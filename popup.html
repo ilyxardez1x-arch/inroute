@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>InRoute</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=JetBrains+Mono:wght@300;400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="html/styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <div class="bg-effects">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+    </div>
+    <div class="auth-screen" id="authScreen">
+      <div class="auth-content">
+        <div class="auth-brand">
+          <span class="auth-brand-text">InRoute</span>
+          <span class="auth-brand-sub">recoded</span>
+        </div>
+        <p class="auth-hint">Введіть токен доступу, отриманий з <a href="https://t.me/inrtoken_bot" target="_blank"
+            class="link">бота</a></p>
+        <div class="auth-field">
+          <input type="text" class="input-field" id="tokenInput" placeholder="Токен доступу" autocomplete="off"
+            spellcheck="false">
+        </div>
+        <button class="btn-primary" id="authBtn">
+          <span class="btn-text">Увійти</span>
+          <i class="fa-solid fa-arrow-right btn-arrow"></i>
+          <div class="btn-loader"></div>
+        </button>
+      </div>
+    </div>
+    <div class="welcome-screen hidden" id="welcomeScreen">
+      <div class="welcome-content">
+        <div class="welcome-brand">
+          <span class="welcome-brand-text">InRoute</span>
+          <span class="welcome-brand-sub">recoded</span>
+        </div>
+        <p class="welcome-text" id="welcomeText"></p>
+      </div>
+    </div>
+    <div class="profile-screen hidden" id="profileScreen">
+      <div class="profile-content">
+        <div class="profile-header">
+          <div class="avatar-picker-large" id="avatarPicker">
+            <i class="fa-solid fa-camera"></i>
+            <img src="" alt="" class="avatar-preview hidden" id="avatarPreview">
+            <input type="file" accept="image/*" id="avatarInput" hidden>
+          </div>
+        </div>
+        <p class="avatar-section-label">або вибери готовий</p>
+        <div class="default-avatars-row" id="defaultAvatars"></div>
+        <p class="profile-title">Створіть профіль</p>
+        <p class="profile-subtitle">Виберіть аватарку та нікнейм</p>
+        <div class="profile-form">
+          <div class="nickname-input-wrap">
+            <span class="nickname-at">@</span>
+            <input type="text" class="input-field" id="nicknameInput" placeholder="нікнейм" autocomplete="off"
+              spellcheck="false" maxlength="20">
+          </div>
+        </div>
+        <button class="btn-primary" id="createBtn">
+          <span class="btn-text">Продовжити</span>
+          <i class="fa-solid fa-arrow-right btn-arrow"></i>
+          <div class="btn-loader"></div>
+        </button>
+      </div>
+    </div>
+    <div class="final-welcome hidden" id="finalWelcome">
+      <p class="final-text" id="finalText"></p>
+    </div>
+    <div class="main-app hidden" id="mainApp">
+      <nav class="navbar">
+        <div class="nav-left">
+          <img src="html/icon64.png" alt="Logo" class="nav-logo">
+          <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="functions">Functions</button>
+            <button class="nav-tab" data-tab="ai">Settings</button>
+            <button class="nav-tab" data-tab="help">Help</button>
+          </div>
+        </div>
+        <div class="nav-right">
+          <span class="user-name" id="userName"></span>
+          <div class="user-avatar" id="userAvatar">
+            <div class="user-avatar-inner" id="userAvatarInner">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="seasonal-overlay" id="seasonalOverlay"></div>
+          </div>
+        </div>
+      </nav>
+      <div class="content-area">
+        <div class="tab-content active" id="tabFunctions">
+          <div class="functions-bare" id="functionsList"></div>
+        </div>
+        <div class="tab-content" id="tabAi">
+          <div class="settings-bare">
+            <div class="bare-section">
+              <span class="bare-label">Нейромережа</span>
+              <div class="model-selector">
+                <div class="model-selector">
+                  <div class="model-option-wrapper" data-provider="gemini">
+                    <button class="model-option" data-model="gemini">
+                      <div class="model-icon">
+                        <img src="html/gemini.png" alt="Gemini" class="model-png-icon">
+                      </div>
+                      <div class="model-info">
+                        <span class="model-name">Gemini</span>
+                        <span class="model-provider">Google</span>
+                      </div>
+                      <div class="model-check">
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                    </button>
+                    <button class="model-expand-btn" data-provider="gemini" title="Вибрати модель">
+                      <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                    <div class="model-dropdown hidden" id="dropdown-gemini"></div>
+                  </div>
+
+                  <div class="model-option-wrapper" data-provider="gpt">
+                    <button class="model-option active" data-model="gpt">
+                      <div class="model-icon">
+                        <img src="html/groq.png" alt="Groq" class="model-png-icon">
+                      </div>
+                      <div class="model-info">
+                        <span class="model-name" id="groqModelName">GPT OSS 120B</span>
+                        <span class="model-provider">Groq</span>
+                      </div>
+                      <div class="model-check">
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                    </button>
+                    <button class="model-expand-btn" data-provider="gpt" title="Вибрати модель">
+                      <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                    <div class="model-dropdown hidden" id="dropdown-gpt"></div>
+                  </div>
+
+                  <div class="model-option-wrapper" data-provider="deepseek">
+                    <button class="model-option" data-model="deepseek">
+                      <div class="model-icon">
+                        <img src="html/deepseek.png" alt="DeepSeek" class="model-png-icon">
+                      </div>
+                      <div class="model-info">
+                        <span class="model-name" id="deepseekModelName">DeepSeek Flash</span>
+                        <span class="model-provider">DeepSeek <span class="badge badge-paid">Платная</span></span>
+                      </div>
+                      <div class="model-check">
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                    </button>
+                    <button class="model-expand-btn" data-provider="deepseek" title="Вибрати модель">
+                      <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                    <div class="model-dropdown hidden" id="dropdown-deepseek"></div>
+                  </div>
+
+                  <div class="model-option-wrapper" data-provider="openai">
+                    <button class="model-option" data-model="openai">
+                      <div class="model-icon">
+                        <img src="html/chatgpt.png" alt="ChatGPT" class="model-png-icon">
+                      </div>
+                      <div class="model-info">
+                        <span class="model-name" id="openaiModelName">GPT-5.6 Sol</span>
+                        <span class="model-provider">OpenAI <span class="badge badge-paid">Платная</span></span>
+                      </div>
+                      <div class="model-check">
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                    </button>
+                    <button class="model-expand-btn" data-provider="openai" title="Вибрати модель">
+                      <i class="fa-solid fa-ellipsis"></i>
+                    </button>
+                    <div class="model-dropdown hidden" id="dropdown-openai"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bare-section">
+              <span class="bare-label">API Ключ</span>
+              <div class="api-input-row">
+                <input type="password" class="input-field input-small" id="apiKeyInput" placeholder="Введіть ключ API"
+                  autocomplete="off" spellcheck="false">
+                <button class="btn-confirm-api" id="confirmApiBtn">Підтвердити</button>
+              </div>
+              <div class="api-status" id="apiStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Ключ не вказано</span>
+              </div>
+            </div>
+            <div class="bare-section" id="modesCard">
+              <span class="bare-label">Режим роботи</span>
+              <div class="mode-selector">
+                <button class="mode-option" data-mode="auto">Auto</button>
+                <button class="mode-option active" data-mode="highlight">Highlight</button>
+                <button class="mode-option" data-mode="stealth">Stealth</button>
+              </div>
+            </div>
+
+            <div class="bare-section hidden" id="stealthSettings">
+              <span class="bare-label">Stealth Налаштування</span>
+              <div class="checkbox-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="stealthFadeCheck">
+                  <span class="checkbox-box">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <div class="checkbox-info">
+                    <span class="checkbox-name">Зникання</span>
+                    <span class="checkbox-desc">Точка зникне через вказаний час.</span>
+                  </div>
+                </label>
+              </div>
+              <div class="slider-container hidden" id="stealthFadeSliderContainer" style="margin-top: 10px;">
+                <div class="slider-header">
+                  <span class="slider-label">Час (сек)</span>
+                  <span class="slider-value" id="stealthFadeValue">5</span>
+                </div>
+                <input type="range" min="1" max="10" value="5" class="custom-range" id="stealthFadeSlider">
+              </div>
+            </div>
+
+            <div class="bare-section hidden" id="autoSettings">
+              <span class="bare-label">Auto Налаштування</span>
+              <div class="checkbox-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="autoRandomCheck">
+                  <span class="checkbox-box">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <div class="checkbox-info">
+                    <span class="checkbox-name">Випадкове КД</span>
+                    <span class="checkbox-desc">Випадкова затримка перед відповіддю.</span>
+                  </div>
+                </label>
+              </div>
+              <div class="auto-delays hidden" id="autoDelaysContainer"
+                style="margin-top: 10px; display: flex; flex-direction: column; gap: 12px;">
+                <div class="slider-container">
+                  <div class="slider-header">
+                    <span class="slider-label">Мінімум (сек)</span>
+                    <span class="slider-value" id="autoMinDelayValue">1</span>
+                  </div>
+                  <input type="range" min="1" max="30" value="1" class="custom-range" id="autoMinDelaySlider">
+                </div>
+                <div class="slider-container">
+                  <div class="slider-header">
+                    <span class="slider-label">Максимум (сек)</span>
+                    <span class="slider-value" id="autoMaxDelayValue">10</span>
+                  </div>
+                  <input type="range" min="1" max="60" value="10" class="custom-range" id="autoMaxDelaySlider">
+                </div>
+              </div>
+            </div>
+            <div class="bare-section" id="advancedCard">
+              <div class="bare-label-row clickable" id="advancedToggleHeader">
+                <span class="bare-label">Розширені налаштування</span>
+                <i class="fa-solid fa-chevron-down card-chevron" id="advancedChevron"></i>
+              </div>
+              <div class="advanced-settings" id="advancedSettings">
+                <div class="checkbox-item">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="webSearchCheck">
+                    <span class="checkbox-box">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <div class="checkbox-info">
+                      <span class="checkbox-name">Web Search</span>
+                      <span class="checkbox-desc">Якщо нейромережа сумнівається у відповіді.</span>
+                    </div>
+                  </label>
+                </div>
+                <div class="checkbox-item">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="saveContextCheck">
+                    <span class="checkbox-box">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <div class="checkbox-info">
+                      <span class="checkbox-name">Зберігати контекст</span>
+                      <span class="checkbox-desc">Запам'ятовує попередні запитання у поточному тесті.</span>
+                    </div>
+                  </label>
+                </div>
+                <div id="serperField" class="serper-field hidden">
+                  <input id="serperKeyInput" class="input-field input-small" type="text" placeholder="Serper API ключ">
+                  <button id="confirmSerperBtn" class="btn-confirm-serper">Підтвердити</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="tabHelp">
+          <div class="help-container">
+            <div class="help-section">
+              <div class="help-header">
+                <span class="help-title">Groq (GPT OSS 120B)</span>
+              </div>
+              <ol class="help-steps">
+                <li>Заходимо на <a href="https://console.groq.com/keys" target="_blank"
+                    class="help-link">console.groq.com/keys</a></li>
+                <li>Зверху праворуч буде кнопка "Api"</li>
+                <li>Натискаємо "+ Create API Key"</li>
+                <li>Вказуємо назву та просто натискаємо кнопку "Submit"</li>
+                <li>Після цього він надасть вам ключ -> скопіюйте його</li>
+                <li>І після цього вставте в наше розширення у "API Ключ" (перед цим виберіть GPT OSS 120B, статус має
+                  змінитися на "Підключено")</li>
+              </ol>
+            </div>
+
+            <div class="help-section">
+              <div class="help-header">
+                <span class="help-title">Gemini</span>
+              </div>
+              <ol class="help-steps">
+                <li>Заходимо на <a href="https://aistudio.google.com/api-keys" target="_blank"
+                    class="help-link">aistudio.google.com/api-keys</a></li>
+                <li>Увійдіть в акаунт, якщо ще не зробили цього.</li>
+                <li>Натискаємо зверху праворуч "Create API key"</li>
+                <li>Вводимо назву ключа та вибираємо Default Gemini Project</li>
+                <li>Натискаємо Get key, після чого отримаєте ключ.</li>
+                <li>Після цього вводимо в розширення та отримуємо доступ до Gemini</li>
+              </ol>
+            </div>
+
+            <div class="help-section">
+              <div class="help-header">
+                <span class="help-title">DeepSeek</span>
+              </div>
+              <ol class="help-steps">
+                <li>Заходимо на <a href="https://platform.deepseek.com/" target="_blank"
+                    class="help-link">platform.deepseek.com</a></li>
+                <li>Увійдіть в акаунт (або зареєструйтесь, якщо ще немає).</li>
+                <li>У лівому меню вибираємо категорію "API keys"</li>
+                <li>Натискаємо "Create new api key"</li>
+                <li>Вводимо назву ключа та підтверджуємо створення.</li>
+                <li>Скопіюйте ключ одразу — після закриття вікна він більше не показується.</li>
+                <li>Вставляємо ключ у розширення в поле "API Ключ" (попередньо вибравши картку DeepSeek) та натискаємо
+                  "Підтвердити".</li>
+              </ol>
+            </div>
+
+            <div class="help-section">
+              <div class="help-header">
+                <span class="help-title">OpenAI (ChatGPT)</span>
+              </div>
+              <ol class="help-steps">
+                <li>Заходимо на <a href="https://platform.openai.com/home" target="_blank"
+                    class="help-link">platform.openai.com/home</a></li>
+                <li>Увійдіть в акаунт (або зареєструйтесь, якщо ще немає).</li>
+                <li>У лівому меню вибираємо категорію "API keys"</li>
+                <li>Після завантаження сторінки натискаємо справа зверху "Create new secret key"</li>
+                <li>Вводимо назву ключа та підтверджуємо створення.</li>
+                <li>Скопіюйте ключ одразу — після закриття вікна він більше не показується.</li>
+                <li>Вставляємо ключ у розширення в поле "API Ключ" (попередньо вибравши картку OpenAI) та натискаємо
+                  "Підтвердити".</li>
+              </ol>
+            </div>
+
+            <div class="help-section">
+              <div class="help-header">
+                <span class="help-title">Serper (Web Search)</span>
+              </div>
+              <ol class="help-steps">
+                <li>Заходимо на <a href="https://serper.dev" target="_blank" class="help-link">serper.dev</a></li>
+                <li>(к.1) Натискаємо "Get 2,500 free queries" (якщо ще не увійшли) / в іншому випадку натискаємо зверху
+                  праворуч "Sign In"</li>
+                <li>(к.2) Натискаємо вкладку "API keys"</li>
+                <li>(к.3) Натискаємо кнопку скопіювати та зберігаємо/вставляємо в розширення.</li>
+              </ol>
+            </div>
+
+            <div class="help-section">
+              <div class="help-header">
+                <span class="help-title">Помилки при генерації</span>
+              </div>
+              <ul class="help-steps">
+                <li>Неправильний ключ — можливо, введений з помилкою або закінчився термін його дії.</li>
+                <li>Проблеми на боці сервера — тимчасові збої або високе навантаження API.</li>
+                <li>Якщо використовуєте Gemini — міг спрацювати ліміт запитів (Rate Limit) або фільтр безпеки.</li>
+              </ul>
+            </div>
+
+            <div class="help-section">
+              <div class="help-header">
+                <span class="help-title">Якщо нейромережа помиляється</span>
+              </div>
+              <ul class="help-steps">
+                <li>Використовувана нейромережа безкоштовна — іноді їй може не вистачати контексту чи точності.</li>
+                <li>Увімкніть опції "Зберігати контекст" або "Web Search" у розширених налаштуваннях.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notifications" id="notifications"></div>
+  </div>
+  <script src="pump/popup.entry.js"></script>
+</body>
+
+</html>

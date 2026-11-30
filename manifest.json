@@ -1,0 +1,184 @@
+{
+  "manifest_version": 3,
+  "name": "InRoute Compressed",
+  "version": "0.6.6",
+  "description": "Мы никак не можем определится с описанием нашего расширения в манифесте. Пусть будет просто: Лучшие из лучших. Типо от InRoute Productions",
+  "icons": {
+    "16": "html/icon16.png",
+    "32": "html/icon32.png",
+    "48": "html/icon48.png",
+    "128": "html/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "html/icon16.png",
+      "32": "html/icon32.png",
+      "48": "html/icon48.png",
+      "128": "html/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "html/background.js"
+  },
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.anthropic.com/*",
+    "https://google.serper.dev/*",
+    "https://*.digitaloceanspaces.com/*",
+    "https://naurok-test2.nyc3.digitaloceanspaces.com/*",
+    "*://*.naurok.ua/*",
+    "*://*.naurok.com.ua/*",
+    "*://*.kahoot.it/*",
+    "*://docs.google.com/forms/*",
+    "*://forms.gle/*",
+    "*://forms.google.com/*",
+    "*://*.vseosvita.ua/*",
+    "*://fs02.vseosvita.ua/*",
+    "*://*.justclass.com.ua/*",
+    "*://*.justclass.me/*",
+    "*://*.classtime.com/*",
+    "*://*.lcloud.in.ua/*",
+    "*://*/*moodle*/*",
+    "*://*/*dl.*/*",
+    "*://*.moodle.org/*",
+    "*://moodle.org/*",
+    "*://*.miyklas.com.ua/*",
+    "*://*.wordwall.net/*",
+    "*://wordwall.net/*",
+    "*://*.blooket.com/*",
+    "*://blooket.com/*",
+    "*://*.gimkit.com/*",
+    "*://gimkit.com/*",
+    "*://wayground.com/*",
+    "*://*.wayground.com/*",
+    "*://testix.com.ua/*",
+    "*://*.testix.com.ua/*",
+    "*://nexis.study/*",
+    "*://*.nexis.study/*",
+    "*://amplify.com/*",
+    "*://*.amplify.com/*",
+    "*://arbook.info/*",
+    "*://*.arbook.info/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "html/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://naurok.com.ua/*",
+        "https://*.naurok.com.ua/*",
+        "https://naurok.ua/*",
+        "https://*.naurok.ua/*",
+        "*://*.kahoot.it/*",
+        "*://kahoot.it/*",
+        "*://docs.google.com/forms/*",
+        "*://forms.gle/*",
+        "*://forms.google.com/*",
+        "https://vseosvita.ua/*",
+        "*://*.vseosvita.ua/*",
+        "*://vseosvita.ua/*",
+        "*://*.classtime.com/*",
+        "*://*.justclass.com.ua/*",
+        "*://*.justclass.me/*",
+        "*://*.lcloud.in.ua/*",
+        "*://*/*moodle*/*",
+        "*://*/*dl.*/*",
+        "*://*.moodle.org/*",
+        "*://moodle.org/*",
+        "*://*.miyklas.com.ua/*",
+        "*://wayground.com/*",
+        "*://*.wayground.com/*",
+        "*://*.blooket.com/*",
+        "*://blooket.com/*",
+        "*://*.gimkit.com/*",
+        "*://gimkit.com/*",
+        "*://testix.com.ua/*",
+        "*://*.testix.com.ua/*",
+        "*://nexis.study/*",
+        "*://*.nexis.study/*",
+        "*://amplify.com/*",
+        "*://*.amplify.com/*",
+        "*://arbook.info/*",
+        "*://*.arbook.info/*"
+      ],
+      "js": [
+        "pump/bypasser.entry.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.wordwall.net/*",
+        "*://wordwall.net/*"
+      ],
+      "js": [
+        "pump/wordwall.entry.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://naurok.com.ua/*",
+        "https://*.naurok.com.ua/*",
+        "https://naurok.ua/*",
+        "https://*.naurok.ua/*",
+        "*://*.kahoot.it/*",
+        "*://kahoot.it/*",
+        "*://docs.google.com/forms/*",
+        "*://forms.gle/*",
+        "*://forms.google.com/*",
+        "https://vseosvita.ua/*",
+        "*://*.vseosvita.ua/*",
+        "*://vseosvita.ua/*",
+        "*://*.classtime.com/*",
+        "*://*.justclass.com.ua/*",
+        "*://*.justclass.me/*",
+        "*://*.lcloud.in.ua/*",
+        "*://*/*moodle*/*",
+        "*://*/*dl.*/*",
+        "*://*.moodle.org/*",
+        "*://moodle.org/*",
+        "*://*.miyklas.com.ua/*",
+        "*://wayground.com/*",
+        "*://*.wayground.com/*",
+        "*://*.wordwall.net/*",
+        "*://wordwall.net/*",
+        "*://*.blooket.com/*",
+        "*://blooket.com/*",
+        "*://*.gimkit.com/*",
+        "*://gimkit.com/*",
+        "*://testix.com.ua/*",
+        "*://*.testix.com.ua/*",
+        "*://nexis.study/*",
+        "*://*.nexis.study/*",
+        "*://amplify.com/*",
+        "*://*.amplify.com/*",
+        "*://arbook.info/*",
+        "*://*.arbook.info/*"
+      ],
+      "js": [
+        "pump/content.entry.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
