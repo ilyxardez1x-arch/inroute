@@ -96,6 +96,12 @@
           </div>
         </div>
       </nav>
+      <div id="update-banner" role="status" aria-live="polite"
+        style="flex: 0 0 auto; margin: 8px; padding: 10px 12px; border: 1px solid rgba(148, 163, 184, .35); border-radius: 10px; font-size: 12px; line-height: 1.5;">
+        <span id="update-message">Проверяем обновления…</span>
+        <a id="update-link" href="https://github.com/ilyxardez1x-arch/inroute/releases/latest" target="_blank"
+          rel="noopener noreferrer" style="display: none; margin-left: 6px;">Скачать ZIP обновления</a>
+      </div>
       <div class="content-area">
         <div class="tab-content active" id="tabFunctions">
           <div class="functions-bare" id="functionsList"></div>
@@ -405,6 +411,7 @@
     <div class="notifications" id="notifications"></div>
   </div>
   <script src="pump/popup.entry.js"></script>
+  <script src="pump/update-checker.js"></script>
 </body>
 
 </html>

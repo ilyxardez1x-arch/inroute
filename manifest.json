@@ -25,7 +25,7 @@
     }
   },
   "background": {
-    "service_worker": "html/background.js"
+    "service_worker": "html/update-background.js"
   },
   "host_permissions": [
     "https://api.openai.com/*",
@@ -67,7 +67,8 @@
     "*://amplify.com/*",
     "*://*.amplify.com/*",
     "*://arbook.info/*",
-    "*://*.arbook.info/*"
+    "*://*.arbook.info/*",
+    "https://api.github.com/*"
   ],
   "web_accessible_resources": [
     {
@@ -176,7 +177,8 @@
         "*://*.arbook.info/*"
       ],
       "js": [
-        "pump/content.entry.js"
+        "pump/content.entry.js",
+        "pump/update-banner.js"
       ],
       "run_at": "document_end"
     }
