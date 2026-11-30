@@ -2847,6 +2847,22 @@ html.mobile .nickname-input-wrap .input-field {
   color: var(--text-secondary);
 }
 
+.stealth-position-select {
+  width: 140px;
+  padding: 5px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-size: 10px;
+}
+
+.stealth-marker-settings-status {
+  color: #ff8f8f;
+  font-size: 10px;
+}
+
 .input-tiny {
   width: 50px;
   padding: 4px 8px;

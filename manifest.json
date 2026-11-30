@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "InRoute Compressed",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "Мы никак не можем определится с описанием нашего расширения в манифесте. Пусть будет просто: Лучшие из лучших. Типо от InRoute Productions",
   "icons": {
     "16": "html/icon16.png",
@@ -178,7 +178,8 @@
       ],
       "js": [
         "pump/content.entry.js",
-        "pump/update-banner.js"
+        "pump/update-banner.js",
+        "pump/stealth-marker-settings.js"
       ],
       "run_at": "document_end"
     }

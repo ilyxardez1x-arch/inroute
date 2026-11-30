@@ -232,6 +232,26 @@
                 </div>
                 <input type="range" min="1" max="10" value="5" class="custom-range" id="stealthFadeSlider">
               </div>
+              <div class="slider-container" style="margin-top: 10px;">
+                <div class="slider-header">
+                  <label class="slider-label" for="stealthMarkerOpacity">Прозрачность точки</label>
+                  <span class="slider-value" id="stealthMarkerOpacityValue">100%</span>
+                </div>
+                <input type="range" min="0" max="100" value="100" class="custom-range"
+                  id="stealthMarkerOpacity">
+              </div>
+              <div class="stealth-param">
+                <label class="stealth-param-label" for="stealthMarkerPosition">Положение точки</label>
+                <select id="stealthMarkerPosition" class="stealth-position-select">
+                  <option value="bottom-left">Снизу слева</option>
+                  <option value="bottom-right">Снизу справа</option>
+                  <option value="top-right">Сверху справа</option>
+                  <option value="top-left">Сверху слева</option>
+                  <option value="random">Случайно</option>
+                </select>
+              </div>
+              <span class="stealth-marker-settings-status" id="stealthMarkerSettingsStatus" role="status"
+                aria-live="polite" hidden></span>
             </div>
 
             <div class="bare-section hidden" id="autoSettings">
@@ -412,6 +432,7 @@
   </div>
   <script src="pump/popup.entry.js"></script>
   <script src="pump/update-checker.js"></script>
+  <script src="pump/stealth-popup-settings.js"></script>
 </body>
 
 </html>
